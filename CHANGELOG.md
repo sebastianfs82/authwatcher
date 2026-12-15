@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.2.0
+
+Requires Pocket ID v3. Stay on v0.1.x for Pocket ID v2.
+
+- Uses the v3 admin API: `/api/admin/clients` and `/api/admin/user-groups`
+  instead of `/api/oidc/clients` and `/api/user-groups`.
+- Writes the ownership marker to the client's `notes`, which v3 calls the
+  former `description` (the upgrade carries existing markers over).
+- Updates clients with a JSON merge patch (`PATCH`) of the managed fields
+  instead of reading and replacing the whole client, so fields authwatcher
+  does not manage, including v3's `disabled`, stay as they are.
+- Reads the message of problem details errors (`detail`).
+
 ## v0.1.0
 
 First release.
